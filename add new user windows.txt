@@ -1,0 +1,42 @@
+# Guía de Recuperación: Acceso a Windows por PIN Bloqueado
+
+Esta guía permite recuperar el acceso a un equipo con Windows cuando el PIN o la contraseña no funcionan y no se tiene acceso a la cuenta/correo de recuperación, todo sin perder archivos ni formatear.
+
+---
+
+## 📋 Requisitos Previos
+- Acceso físico al equipo.
+- Que el disco de sistema **NO esté cifrado con BitLocker** (o tener la clave de recuperación de 48 dígitos).
+
+---
+
+## 🛠️ Paso 1: Abrir la Consola de Comandos (CMD) desde la Pantalla de Bloqueo
+
+1. En la pantalla de inicio de sesión, mantén presionada la tecla **Shift (Mayús)** y haz clic en **Reiniciar** en la esquina inferior derecha.
+2. El equipo se reiniciará en el menú azul de recuperación. Ve a:
+   `Solucionar problemas` > `Opciones avanzadas` > `Símbolo del sistema`.
+3. Una vez en la consola (que iniciará en la unidad `X:\`), cambia a la unidad del sistema de Windows (generalmente `C:`):
+   ```cmd
+   C:
+   cd windows\system32
+
+1- Reemplaza el ejecutable de Accesibilidad por el ejecutable de la consola para poder invocarlo desde la pantalla de bloqueo:
+
+ren utilman.exe utilman.bak
+copy cmd.exe utilman.exe
+exit
+
+2- Haz clic en Continuar para iniciar Windows normalmente.
+
+👤 Paso 2: Crear la Nueva Cuenta de Administrador
+1-En la pantalla de inicio de sesión (donde pide el PIN/Contraseña), haz clic en el icono de Accesibilidad (el muñequito o rueda en la esquina inferior derecha). Se abrirá la ventana negra de CMD sobre el sistema.
+
+2-Ejecuta el comando para crear el nuevo usuario (usa comillas si el nombre o la clave tienen espacios):
+net user "NombreDeUsuario" "TuContraseña" /add
+
+
+3- Agrega el nuevo usuario al grupo de administradores locales:
+net localgroup Administrators "NombreDeUsuario" /add
+(Nota: Si tu sistema está en español nativo, el grupo puede llamarse Administradores).
+
+4- Cierra el CMD escribiendo exit, reinicia la PC y selecciona la nueva cuenta para iniciar sesión.
